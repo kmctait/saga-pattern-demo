@@ -1,0 +1,27 @@
+server:
+  port: 8093
+
+spring:
+  application:
+    name: saga-pattern-demo
+
+saga:
+  # Simulated latency for each local transaction. Set to 0 for tests.
+  step-latency-ms: 45
+  # Retryable steps (after the pivot) are attempted this many times.
+  max-attempts: 3
+  # Linear backoff between retry attempts.
+  retry-backoff-ms: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.example.sagademo: INFO

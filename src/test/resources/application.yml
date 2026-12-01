@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: saga-pattern-demo
+
+saga:
+  # Tests exercise the state machine, not wall-clock behaviour.
+  step-latency-ms: 0
+  max-attempts: 3
+  retry-backoff-ms: 0
+
+logging:
+  level:
+    com.example.sagademo: WARN

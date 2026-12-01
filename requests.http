@@ -1,0 +1,53 @@
+@host = http://localhost:8093
+@scenario = PAYMENT_DECLINED
+
+### Dashboard
+GET {{host}}/
+
+### Health
+GET {{host}}/actuator/health
+
+### Scenario catalogue
+GET {{host}}/api/scenarios
+
+### Compare orchestration and choreography for one scenario
+POST {{host}}/api/scenarios/compare?scenario={{scenario}}
+
+### Run every scenario through both modes (takes a few seconds)
+POST {{host}}/api/scenarios/all
+
+### Orchestration only
+POST {{host}}/api/sagas?mode=ORCHESTRATION&scenario=HOTEL_SOLD_OUT
+
+### Choreography only
+POST {{host}}/api/sagas?mode=CHOREOGRAPHY&scenario=HOTEL_SOLD_OUT
+
+### A pivot failure compensates all three reservations
+POST {{host}}/api/scenarios/compare?scenario=PAYMENT_DECLINED
+
+### A failed hotel cancellation leaves the system inconsistent
+POST {{host}}/api/scenarios/compare?scenario=COMPENSATION_FAILURE
+
+### Ticketing never recovers after the pivot; no compensation is attempted
+POST {{host}}/api/scenarios/compare?scenario=TICKETING_OUTAGE
+
+### Ticketing succeeds on the third attempt
+POST {{host}}/api/scenarios/compare?scenario=FLAKY_TICKETING
+
+### Metrics
+GET {{host}}/api/metrics
+
+### Participant data (local transactions)
+GET {{host}}/api/participants
+
+### Recent sagas, newest first
+GET {{host}}/api/sagas?limit=10
+
+### Read one saga by id (replace the id from a run response)
+GET {{host}}/api/sagas/00000000-0000-0000-0000-000000000000
+
+### Unknown mode -> 400
+POST {{host}}/api/sagas?mode=SIDEWAYS&scenario=HAPPY_PATH
+
+### Reset the saga log and all participant databases
+POST {{host}}/api/admin/reset
